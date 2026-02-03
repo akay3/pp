@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Final Decision</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+    }
+
+    .card {
+      background: #020617;
+      padding: 30px;
+      border-radius: 14px;
+      text-align: center;
+      width: 320px;
+      box-shadow: 0 0 30px rgba(236, 72, 153, 0.4);
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    .timer {
+      font-size: 36px;
+      color: #f472b6;
+      margin: 15px 0;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #yes {
+      background: #22c55e;
+      color: white;
+    }
+
+    #no {
+      background: #475569;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .note {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <h2>Will you be my Valentine? 💖</h2>
+    <p>Decision locks in</p>
+    <div class="timer" id="timer">10</div>
+
+    <button id="yes" onclick="yes()">YES ❤️</button>
+    <button id="no" disabled>NO ❌</button>
+
+    <div class="note">No option expires automatically</div>
+  </div>
+
+  <script>
+    let timeLeft = 10;
+    const timer = document.getElementById("timer");
+
+    const countdown = setInterval(() => {
+      timeLeft--;
+      timer.textContent = timeLeft;
+
+      if (timeLeft <= 0) {
+        clearInterval(countdown);
+        yes();
+      }
+    }, 1000);
+
+    function yes() {
+      document.body.innerHTML = `
+        <div style="
+          text-align:center;
+          color:#f472b6;
+          font-family:'Segoe UI',sans-serif;
+        ">
+          <h1>💘 Decision Locked 💘</h1>
+          <h2>You’re my Valentine ❤️</h2>
+          <p style="color:#cbd5f5;">Happy Valentine’s Day in advance My Chotu Bacha</p>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
